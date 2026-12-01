@@ -1,0 +1,14 @@
+extract_days: 10
+smarthub:
+  api_url: https://xxxxx.smarthub.coop
+  username: xxxxx@xxxxx.com
+  password: xxxxxx
+  account: xxxxxx
+  service_location: xxxxxxx
+  timezone: America/Los_Angeles
+influxdb:
+  host: https://localhost:8428
+  auth_token: xxxxxx
+  org: ""
+  database: xxxxxx
+  insecure: false
