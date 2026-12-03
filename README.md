@@ -13,6 +13,9 @@ Not a daemon, strictly, but to be run as a cron job. But I wanted that acronym. 
 # Conops
 This utilizes Ted Pearson's excellent utility, "electic-usage-downloader"; see https://github.com/tedpearson/electric-usage-downloader.
 
+We run that code, then parse the output CSV file to total up the day's power usage,
+and send an email with that info. Easy-peasy!
+
 
 # Requirements
  * Linux box
