@@ -44,14 +44,14 @@ if ! ./electric-usage-downloader-rpi $DEBUG \
      --config config.yaml \
      --start "$REPORT_DATE" --end "$REPORT_DATE" \
      --csv-file "$CSV_TEMP_FILE"; then
-  fail "$0: downloader failed for $REPORT_DATE (data not ready / partial day?)"
+  fail "$0: downloader failed for $REPORT_DATE (data not ready?)"
 fi
 
 if ! TOTAL=$(python3 read_days_total.py "$CSV_TEMP_FILE"); then
   fail "$0: could not parse CSV for $REPORT_DATE"
 fi
 
-SUBJ="Power usage on $REPORT_DATE"
+SUBJ="SeaShire power - $REPORT_DATE"
 
 HTML=$(
   {
