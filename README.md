@@ -31,20 +31,19 @@ doesn't seem to be needed - so far the data's always become available shortly af
 ## Installation
 ### Create electic-usage-downloader binary
 The directions for this on Pearson's GitHub page were a little sparse for me,
-so I will detail it a bit. This may be obvious more versed in Go than I am.
+so I will detail it a bit. This may be obvious to those more versed in Go than I am.
 
-electic-usage-downloader is a Go program, and as such you can (and should) 
-easily create a binary to execute. My main homelab server is a Raspberry Pi,
-but I created the binary on my desktop, an AMD machine, very easily.
+`electic-usage-downloader` is a Go program, and as such you compile the source code
+and create a binary to execute. My main homelab server is a Raspberry Pi,
+but I created the binary for it on my desktop, an AMD machine, very easily.
 
 So you need to install Go somewhere. You may want the latest-and-greatest, 
 or you may do as I did and just use your distro's package. `sudo apt install golang-go`
 
-On your Go machine, 
-
+On your Go machine,
 `
 GOOS=linux GOARCH=arm64 go build -o electric-usage-downloader-rpi
-`
+`.
 This results in the binary executable `electric-usage-downloader-rpi` that you need to copy to your server. That's the name expected by this code, but YMMV.
 
 ### Set up .local/bin
@@ -74,7 +73,7 @@ processor-intensive.
 My system does nothing at 33 minutes past the hour, so
 ```
  # check power usage at the SeaShire from noon to 11PM
-33 12-23 * * * /home/rob/.local/bin/checkShireUsage.sh >> /home/rob/.local/state/eud/eud.log 2>&1
+33 12-23 * * * /home/rob/.local/bin/checkShireUsage2.sh >> /home/rob/.local/state/eud/eud.log 2>&1
 ```
 
 
